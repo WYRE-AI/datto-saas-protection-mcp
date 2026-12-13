@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - HTTP transport fails closed on `CONDUIT_S2S_SECRET`. An empty or known-placeholder secret refuses startup by throwing, so a direct caller of `startHttpTransport()` can handle it; the CLI exits from that rejection. `MCP_ALLOW_INSECURE_DEV=1` is the only empty-secret bypass: it skips `X-Gateway-S2S` and binds `127.0.0.1` only. With a real secret, `/mcp` requires a valid `X-Gateway-S2S` header. Gateway mode requires `X-Datto-SaaS-Public-Key` and `X-Datto-SaaS-Secret-Key` on the request and does not fall back to `DATTO_SAAS_*`.
 
 ### Changed
+- **Docker image now runs on Node.js 26 (`node:26-alpine`); Node.js 22 is the minimum.** Node.js 20 reached end of life on 2026-04-30. This releases the Node 26 base image bump merged in #97.
 - Docker image defaults to `AUTH_MODE=gateway`. Compose publishes HTTP on `127.0.0.1:8080` and requires `CONDUIT_S2S_SECRET`.
 
 ### Added
