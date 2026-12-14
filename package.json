@@ -1,7 +1,7 @@
 {
   "name": "@wyre-ai/datto-saas-protection-mcp",
   "version": "0.0.0",
-  "description": "Datto SaaS Protection MCP server — customers/domains, seats, backup status and bulk seat licensing via the documented Datto REST API",
+  "description": "Datto SaaS Protection MCP server \u2014 customers/domains, seats, backup status and bulk seat licensing via the documented Datto REST API",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -69,5 +69,8 @@
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "overrides": {
+    "tar@^7.0.0": "^7.5.24"
   }
 }
